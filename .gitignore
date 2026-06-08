@@ -1,0 +1,15 @@
+target/
+allure-results/
+allure-report/
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.vscode/
+*.class
+*.jar
+*.war
+*.ear

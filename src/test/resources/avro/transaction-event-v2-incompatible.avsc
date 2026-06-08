@@ -1,0 +1,30 @@
+{
+  "type": "record",
+  "name": "TransactionEvent",
+  "namespace": "com.example.kafkatest.avro",
+  "doc": "INCOMPATIBLE v2 schema used in SchemaEvolutionTest. Adds mandatory 'riskScore' field without a default — old data cannot satisfy this requirement, violating BACKWARD compatibility.",
+  "fields": [
+    { "name": "transactionId", "type": "string" },
+    { "name": "accountId",     "type": "string" },
+    { "name": "amount",        "type": "double" },
+    { "name": "currency",      "type": "string" },
+    {
+      "name": "timestamp",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    },
+    {
+      "name": "type",
+      "type": {
+        "type": "enum",
+        "name": "TransactionType",
+        "namespace": "com.example.kafkatest.avro",
+        "symbols": ["DEBIT", "CREDIT"]
+      }
+    },
+    {
+      "name": "riskScore",
+      "type": "double",
+      "doc": "Mandatory risk score — NO default provided. This makes the schema BACKWARD-incompatible with v1."
+    }
+  ]
+}

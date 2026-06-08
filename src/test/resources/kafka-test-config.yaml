@@ -1,0 +1,25 @@
+# Kafka test framework configuration
+# Values here are placeholder defaults for local dev / IDE.
+# At runtime the @BeforeSuite in BaseKafkaTest overlays bootstrap_servers
+# and schema_registry_url with the resolved Testcontainers addresses.
+
+bootstrap_servers: "localhost:9092"
+schema_registry_url: "http://localhost:8081"
+
+topics:
+  input: "transactions-input"
+  output: "notifications-output"
+  dlt: "transactions-dlt"
+
+topic_defaults:
+  partition_count: 3
+  replication_factor: 1
+
+timeouts:
+  consumer_ms: 10000
+  producer_ms: 5000
+  await_ms: 30000
+  await_poll_interval_ms: 500
+
+# Spark job emits a NotificationEvent when TransactionEvent.amount exceeds this value.
+notification_threshold: 1000.0

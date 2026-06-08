@@ -1,0 +1,31 @@
+{
+  "type": "record",
+  "name": "TransactionEvent",
+  "namespace": "com.example.kafkatest.avro",
+  "doc": "BACKWARD-compatible v2 schema used in SchemaEvolutionTest. Adds optional 'metadata' field with null default — old readers silently ignore it.",
+  "fields": [
+    { "name": "transactionId", "type": "string" },
+    { "name": "accountId",     "type": "string" },
+    { "name": "amount",        "type": "double" },
+    { "name": "currency",      "type": "string" },
+    {
+      "name": "timestamp",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    },
+    {
+      "name": "type",
+      "type": {
+        "type": "enum",
+        "name": "TransactionType",
+        "namespace": "com.example.kafkatest.avro",
+        "symbols": ["DEBIT", "CREDIT"]
+      }
+    },
+    {
+      "name": "metadata",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Optional free-form metadata added in v2. Null default makes this BACKWARD compatible."
+    }
+  ]
+}

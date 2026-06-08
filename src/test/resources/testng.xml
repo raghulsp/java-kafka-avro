@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="KafkaAvroTestSuite" verbose="2" parallel="false">
+
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <test name="KafkaTests">
+        <classes>
+            <class name="com.example.kafkatest.tests.RoundTripTest"/>
+            <class name="com.example.kafkatest.tests.ProductionCorrectnessTest"/>
+            <class name="com.example.kafkatest.tests.SchemaConformanceTest"/>
+            <class name="com.example.kafkatest.tests.SchemaEvolutionTest"/>
+            <class name="com.example.kafkatest.tests.TransformationLogicTest"/>
+            <class name="com.example.kafkatest.tests.OrderingTest"/>
+            <class name="com.example.kafkatest.tests.IdempotencyTest"/>
+            <class name="com.example.kafkatest.tests.PoisonMessageTest"/>
+            <class name="com.example.kafkatest.tests.OffsetRecoveryTest"/>
+            <class name="com.example.kafkatest.tests.ConsumerLagThroughputTest"/>
+            <class name="com.example.kafkatest.tests.TopicConfigTest"/>
+        </classes>
+    </test>
+
+</suite>

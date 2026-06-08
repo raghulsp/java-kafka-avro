@@ -1,0 +1,43 @@
+stages:
+  - build
+  - test
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository -Xmx1g"
+
+cache:
+  key: maven-cache
+  paths:
+    - .m2/repository
+
+build:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - mvn -B -q clean test-compile
+  artifacts:
+    paths:
+      - target/
+    expire_in: 1 hour
+
+# Test stage is stubbed: containers not yet wired. Enable in Phase 2.
+test:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  needs: [build]
+  when: manual
+  allow_failure: true
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - mvn -B test
+  artifacts:
+    when: always
+    paths:
+      - target/allure-results/
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
+    expire_in: 7 days

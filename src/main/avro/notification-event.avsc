@@ -1,0 +1,44 @@
+{
+  "type": "record",
+  "name": "NotificationEvent",
+  "namespace": "com.example.kafkatest.avro",
+  "doc": "Output event emitted by the Spark job when a TransactionEvent exceeds the threshold.",
+  "fields": [
+    {
+      "name": "notificationId",
+      "type": "string",
+      "doc": "Unique notification identifier (UUID)."
+    },
+    {
+      "name": "accountId",
+      "type": "string",
+      "doc": "Account to notify; mirrors TransactionEvent.accountId."
+    },
+    {
+      "name": "channel",
+      "type": {
+        "type": "enum",
+        "name": "NotificationChannel",
+        "namespace": "com.example.kafkatest.avro",
+        "symbols": ["EMAIL", "SMS", "PUSH"],
+        "doc": "Delivery channel for the notification."
+      },
+      "doc": "How the notification will be delivered."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "doc": "Human-readable notification body."
+    },
+    {
+      "name": "timestamp",
+      "type": { "type": "long", "logicalType": "timestamp-millis" },
+      "doc": "Generation time in epoch milliseconds UTC."
+    },
+    {
+      "name": "sourceTransactionId",
+      "type": "string",
+      "doc": "transactionId of the TransactionEvent that triggered this notification."
+    }
+  ]
+}
